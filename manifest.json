@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Better History Search",
+  "description": "Archive Chrome history locally in SQLite and search it from the address bar with h.",
+  "version": "0.1.0",
+  "permissions": [
+    "alarms",
+    "history",
+    "scripting",
+    "storage",
+    "tabs",
+    "unlimitedStorage",
+    "favicon"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "omnibox": {
+    "keyword": "h"
+  },
+  "options_page": "src/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/sql-wasm.wasm"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

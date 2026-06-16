@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.asset-temp/
+.DS_Store
+*.crx
+*.pem

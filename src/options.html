@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Better History Search</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Better History Search</h1>
+        <button id="reimport" type="button">Reimport Chrome History</button>
+      </header>
+
+      <section class="stats" aria-label="Index status">
+        <div>
+          <span>Pages</span>
+          <strong id="pages">-</strong>
+        </div>
+        <div>
+          <span>Visits</span>
+          <strong id="visits">-</strong>
+        </div>
+        <div>
+          <span>Database</span>
+          <strong id="dbBytes">-</strong>
+        </div>
+        <div>
+          <span>Import</span>
+          <strong id="importStatus">-</strong>
+        </div>
+      </section>
+
+      <section class="backup" aria-label="SQLite backup">
+        <div>
+          <h2>SQLite Backup</h2>
+          <p id="backupLocation">No external backup file selected</p>
+        </div>
+        <div class="backup-actions">
+          <button id="chooseBackup" type="button">Choose File</button>
+          <button id="saveBackup" type="button">Save Copy</button>
+          <button id="restoreBackup" type="button">Restore</button>
+        </div>
+      </section>
+
+      <form id="searchForm">
+        <input id="query" type="search" placeholder="design -github" autocomplete="off">
+        <select id="sort" aria-label="Sort results">
+          <option value="best">Best match</option>
+          <option value="date">Newest</option>
+          <option value="visits">Most visits</option>
+          <option value="alpha">A-Z</option>
+        </select>
+        <select id="order" aria-label="Sort direction">
+          <option value="">Default order</option>
+          <option value="desc">Descending</option>
+          <option value="asc">Ascending</option>
+        </select>
+        <select id="limit" aria-label="Result count">
+          <option value="30">30</option>
+          <option value="100">100</option>
+          <option value="250">250</option>
+          <option value="500">500</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+
+      <ol id="results"></ol>
+      <p id="status" role="status"></p>
+      <button id="loadMore" class="secondary" type="button" hidden>Load more</button>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

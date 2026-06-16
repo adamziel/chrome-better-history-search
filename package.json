@@ -1,0 +1,16 @@
+{
+  "name": "better-history-search",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Chrome history archive with SQLite-backed omnibox search.",
+  "scripts": {
+    "assets": "node scripts/generate-store-assets.mjs",
+    "package": "node scripts/package.mjs",
+    "vendor": "cp node_modules/sql.js/dist/sql-wasm.js vendor/sql-wasm.js && cp node_modules/sql.js/dist/sql-wasm.wasm vendor/sql-wasm.wasm",
+    "test": "node tests/search.test.mjs"
+  },
+  "dependencies": {
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {}
+}
